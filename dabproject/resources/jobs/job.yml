@@ -1,0 +1,15 @@
+resources:
+  jobs:
+    New_Job_2026_12_20_08_32_47:
+      name: New Job 2026-12-20 08:32:47
+      tasks:
+        - task_key: ingestion_job
+          notebook_task:
+            notebook_path: ../../src/notebooks/ingestion.ipynb
+            base_parameters:
+              catalog_name: ${var.catalog_name}
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/ayushsurya204@gmail.com

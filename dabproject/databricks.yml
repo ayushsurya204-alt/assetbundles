@@ -1,0 +1,54 @@
+
+# Declarative Automation Bundle definition for dabproject.
+
+bundle:
+  name: dabproject
+  uuid: 83471e7d-ac54-4651-bb97-65bdcf2d5954
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+artifacts:
+  python_artifact:
+    type: whl
+    build: uv build --wheel
+
+variables:
+  catalog:
+    description: The catalog to use
+
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+    presets:
+      name_prefix: dev_${workspace.current_user.short_name}
+
+    workspace:
+      host: https://dbc-259e0692-80fc.cloud.databricks.com
+      sync_mode: overwrite
+
+    variables:
+      catalog: workspace
+      schema: ${workspace.current_user.short_name}
+
+  prod:
+    mode: production
+
+    workspace:
+      host: https://dbc-259e0692-80fc.cloud.databricks.com
+      root_path: /Workspace/Users/ayushsurya204@gmail.com/PROD/.bundle/${bundle.name}/${bundle.target}
+      sync_mode: overwrite
+
+    variables:
+      catalog: workspace
+      schema: prod
+
+    permissions:
+      - user_name: ayushsurya204@gmail.com
+        level: CAN_MANAGE
